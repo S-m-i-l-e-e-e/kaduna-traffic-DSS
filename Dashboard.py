@@ -62,8 +62,7 @@ st.markdown("""
     background: linear-gradient(to right, #1a0630, #2d0a31, #1a0630) !important;
     background-attachment: fixed !important;
 }
-/* Completely hide the default, ugly native Streamlit header bar from showing up at the top */
-.stApp > header {display: none !important;}
+/* Header bar kept visible so sidebar toggle arrow remains accessible */
 /* Force the primary layout containers to be completely transparent to reveal the gradient underneath */
 section.main > div {background: transparent !important;}
 
@@ -315,7 +314,7 @@ html, body, [class*="css"] {
 /* Completely strip out default, generic native Streamlit navigation menu bars and footer watermarks */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
-header {visibility: hidden;}
+/* /* header kept visible so sidebar toggle arrow remains accessible */ -- REMOVED to keep sidebar toggle visible */
 </style>
 """, unsafe_allow_html=True) # Instruct Streamlit that this raw HTML string script injection is safe to execute.
 
