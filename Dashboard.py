@@ -852,8 +852,9 @@ def generate_recommendations(result, inputs, lga, quarter, sector_name):
 
     return recommendations
 
+
 def render_recommendation_card(agency_key, actions, severity):
-    """Render a single agency recommendation card"""
+    """Render a single agency recommendation card without accidental markdown code block triggers"""
     agency = AGENCY_INFO[agency_key]
     priority_class = {
         'CRITICAL': 'priority-high',
@@ -862,22 +863,18 @@ def render_recommendation_card(agency_key, actions, severity):
         'LOW': 'priority-low'
     }
 
-    card_html = f"""
-    <div class="recommendation-card agency-{agency_key}">
-        <h5>{agency['icon']} {agency['name']}</h5>
-        <ul style="margin: 0; padding-left: 1.2rem;">
-    """
+    # CRITICAL: Keep HTML tags pushed completely to the left boundary edge of strings.
+    # Eliminating multi-line indents drops the implicit code-block markdown parsing.
+    card_html = f'<div class="recommendation-card agency-{agency_key}"><h5>{agency["icon"]} {agency["name"]}</h5><ul style="margin: 0; padding-left: 1.2rem;">'
 
     for priority, action in actions:
         p_class = priority_class.get(priority, 'priority-medium')
-        card_html += f"""
-            <li style="margin-bottom: 0.4rem;">
-                <span class="{p_class}">{PRIORITY_ICONS[priority]} [{priority}]</span> {action}
-            </li>
-        """
+        icon = PRIORITY_ICONS.get(priority, '⚪')
+        card_html += f'<li style="margin-bottom: 0.4rem;"><span class="{p_class}">{icon} [{priority}]</span> {action}</li>'
 
     card_html += "</ul></div>"
     return card_html
+
 
 def generate_recommendation_report(result, recommendations, lga, quarter, inputs):
     """Generate a text report for download"""
@@ -924,7 +921,7 @@ AGENCY-SPECIFIC RECOMMENDED ACTIONS
 
     for agency_key, actions in recommendations['agencies'].items():
         agency = AGENCY_INFO[agency_key]
-        report += f"{agency['icon']} {agency['name']} {'-'*50}"
+        report += f"{agency['icon']} {agency['name']} {'-'*50}\n"
         for priority, action in actions:
             report += f"  [{priority}] {action}\n"
 
@@ -1327,7 +1324,7 @@ elif page == "🤖 Accident Predictor":
             """, unsafe_allow_html=True)
 
 # ================================================================================
-# AGENCY ACTIONS PAGE - NEW FEATURE
+# AGENCY ACTIONS PAGE E
 # ================================================================================
 elif page == "📋 Agency Actions":
     st.markdown('<p class="main-header">📋 Agency Action Center</p>', unsafe_allow_html=True)
