@@ -1150,7 +1150,7 @@ elif page == "📊 Data Explorer":
     if selected_quarter: filtered = filtered[filtered['quarter_year'].isin(selected_quarter)]
 
     st.markdown(f"**Showing {len(filtered)} records**")
-    st.dataframe(filtered, use_container_width=True)
+    st.dataframe(filtered, width='stretch')
 
     if len(filtered) > 0:
         c1, c2, c3, c4 = st.columns(4)
@@ -1414,7 +1414,7 @@ elif page == "📋 Agency Actions":
                 report_text,
                 f"kaduna_action_report_{lga.replace(' ', '_')}_{quarter}.txt",
                 "text/plain",
-                use_container_width=True
+                width='stretch'
             )
 
         # Generate PDF-like formatted report
@@ -1440,7 +1440,7 @@ elif page == "📋 Agency Actions":
                     csv,
                     f"kaduna_actions_{lga.replace(' ', '_')}_{quarter}.csv",
                     "text/csv",
-                    use_container_width=True
+                    width='stretch'
                 )
 
         # Historical context
@@ -1525,7 +1525,7 @@ elif page == "📈 Research Analytics":
         lga_summary = df[df['kaduna_lga'].isin(CORE_LGAS)].groupby('kaduna_lga').agg({'total_accidents': ['sum', 'mean', 'count'], 'num_killed': 'sum', 'num_injured': 'sum'}).round(1)
         lga_summary.columns = ['Total Accidents', 'Avg/Quarter', 'Quarters', 'Total Killed', 'Total Injured']
         lga_summary['Fatality Rate'] = (lga_summary['Total Killed'] / lga_summary['Total Accidents'] * 100).round(1)
-        st.dataframe(lga_summary, use_container_width=True)
+        st.dataframe(lga_summary, width='stretch')
 
     with tab3:
         st.markdown("### Quarterly Patterns")
@@ -1536,7 +1536,7 @@ elif page == "📈 Research Analytics":
             df_nonzero['quarter'] = df_nonzero['quarter_year'].str[:2]
             quarter_data = [df_nonzero[df_nonzero['quarter'] == q]['total_accidents'].values for q in QUARTERS]
             fig, ax = plt.subplots(figsize=(8, 5))
-            bp = ax.boxplot(quarter_data, labels=QUARTERS, patch_artist=True)
+            bp = ax.boxplot(quarter_data, tick_labels=QUARTERS, patch_artist=True)
             colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4']
             for patch, color in zip(bp['boxes'], colors): 
                 patch.set_facecolor(color)
@@ -1600,7 +1600,7 @@ elif page == "📈 Research Analytics":
         st.markdown("### Sector Summary")
         sector_summary = df.groupby('sector').agg({'total_accidents': 'sum', 'num_killed': 'sum', 'num_injured': 'sum', 'kaduna_lga': 'nunique'}).rename(columns={'kaduna_lga': 'LGAs'})
         sector_summary['Fatality Rate'] = (sector_summary['num_killed'] / sector_summary['total_accidents'] * 100).round(1)
-        st.dataframe(sector_summary, use_container_width=True)
+        st.dataframe(sector_summary, width='stretch')
 
     with tab6:
         st.markdown("### 🏘️ LGA-Level Accident Intensity Map")
@@ -1633,12 +1633,12 @@ elif page == "📈 Research Analytics":
 
             lga_fig = create_lga_choropleth_plotly(map_df, metric=lga_metric, title=f"{lga_metric.replace('_', ' ').title()} by LGA")
             if lga_fig:
-                st.plotly_chart(lga_fig, use_container_width=True)
+                st.plotly_chart(lga_fig, width='stretch')
 
             st.markdown("#### 📊 LGA Statistics Table")
             lga_table = map_df.groupby('kaduna_lga').agg({'total_accidents': 'sum', 'num_killed': 'sum', 'num_injured': 'sum', 'num_vehicles': 'sum'}).reset_index().sort_values('total_accidents', ascending=False)
             lga_table['fatality_rate'] = (lga_table['num_killed'] / lga_table['total_accidents'] * 100).round(1)
-            st.dataframe(lga_table, use_container_width=True)
+            st.dataframe(lga_table, width='stretch')
 
 # ================================================================================
 # MODEL INFO
@@ -1677,21 +1677,46 @@ elif page == "ℹ️ Model Info":
     """)
 
     st.markdown("### 📊 Model Performance Metrics")
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Severity Accuracy", f"{ts.get('severity_cv_accuracy', 0):.1%}", f"±{ts.get('severity_cv_std', 0):.1%} CV")
-    col2.metric("Accident MAE", f"{ts.get('accident_mae', 0):.1f}", f"±{ts.get('accident_mape', 0):.1f}% MAPE")
-    col3.metric("Dataset Size", f"{ts.get('dataset_size', 0)} rows", f"{len(CORE_LGAS)} LGAs × 25 quarters")
+    col1, col2, col3, col4 = st.columns(4)
+
+    # Severity Accuracy
+    col1.metric(
+        "Severity Accuracy", 
+        f"{ts.get('severity_cv_accuracy', 0):.1%}", 
+        f"±{ts.get('severity_cv_std', 0):.1%} CV"
+    )
+
+    # Accident MAE (main value) with MAPE as context
+    col2.metric(
+        "Accident MAE", 
+        f"{ts.get('accident_mae', 0):.1f}", 
+        f"{ts.get('accident_mape', 0):.1f}% MAPE"
+    )
+
+    # NEW: R² Score
+    col3.metric(
+        "R² Score", 
+        f"{ts.get('accident_r2', 0):.3f}", 
+        f"±{ts.get('accident_r2_std', 0):.3f} CV"
+    )
+
+    # Dataset info
+    col4.metric(
+        "Dataset Size", 
+        f"{ts.get('dataset_size', 0)} rows", 
+        f"{len(CORE_LGAS)} LGAs × 25 quarters"
+    )
 
     st.markdown("### 🔍 Feature Importance")
     fi = kb.get('feature_importance', {})
     if fi:
         fi_df = pd.DataFrame({'Feature': list(fi.keys()), 'Importance': list(fi.values())})
         fi_df = fi_df.sort_values('Importance', ascending=False)
-        st.dataframe(fi_df, use_container_width=True)
+        st.dataframe(fi_df, width='stretch')
 
     st.markdown("### 🛡️ Input Validation Limits")
     limits_df = pd.DataFrame([{'Input': v['label'], 'Min': v['min'], 'Max (Hard)': v['max'], 'Typical Max': v['max_realistic'], 'Source': 'Training Data'} for v in INPUT_LIMITS.values()])
-    st.dataframe(limits_df, use_container_width=True)
+    st.dataframe(limits_df, width='stretch')
 
     st.markdown("""
     ### ⚠️ Limitations & Assumptions
