@@ -44,14 +44,17 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 
+/* GLOBAL BACKGROUND */
 .stApp {
-    background: linear-gradient(to right, #1a0630, #2d0a31, #1a0630) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 25%, #fef0f5 50%, #f8f0fa 75%, #ffffff 100%) !important;
     background-attachment: fixed !important;
 }
 section.main > div {background: transparent !important;}
 
+/* SIDEBAR */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(to bottom, #0a0a0a, #1a0630, #2d0a31) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f5 50%, #f5e6f0 100%) !important;
+    border-right: 1px solid rgba(200, 160, 180, 0.2) !important;
 }
 section[data-testid="stSidebar"] > div {background: transparent !important;}
 section[data-testid="stSidebar"] .stMarkdown p,
@@ -59,251 +62,555 @@ section[data-testid="stSidebar"] label,
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] h3 {
-    color: #e0e0e0 !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8) !important;
+    color: #1a0a1a !important;
+    text-shadow: none !important;
 }
 section[data-testid="stSidebar"] .stRadio > div {
-    background: rgba(255,255,255,0.05) !important;
-    border-radius: 8px !important;
-    padding: 5px !important;
+    background: rgba(255, 230, 240, 0.8) !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    border: 1px solid rgba(220, 180, 200, 0.3) !important;
 }
 
+/* TYPOGRAPHY */
 html, body, [class*="css"] {
     font-family: 'Cambria', 'Georgia', 'Times New Roman', serif !important;
+    color: #0a0a0a !important;
 }
 
 .main-header {
     font-family: 'Great Vibes', cursive !important;
     font-size: 3.5rem !important;
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     text-align: center !important;
     margin-bottom: 0.5rem !important;
-    text-shadow: 2px 2px 5px rgba(0,0,0,0.5), 0 0 15px rgba(212,165,165,0.4) !important;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.08) !important;
     line-height: 1.2 !important;
 }
 
 .sub-header {
     font-family: 'Cambria', 'Georgia', serif !important;
     font-size: 1.2rem !important;
-    color: #c0b0c0 !important;
+    color: #1a0a1a !important;
     text-align: center !important;
     margin-bottom: 1.5rem !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
 }
 
+/* METRIC CARDS */
 .metric-card {
-    background: rgba(20, 10, 30, 0.85) !important;
-    border-radius: 15px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 16px !important;
     padding: 1.2rem !important;
     text-align: center !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
-    border: 1px solid rgba(180, 140, 180, 0.2) !important;
-    color: #e0e0e0 !important;
+    box-shadow: 0 4px 20px rgba(200, 160, 180, 0.12) !important;
+    border: 1px solid rgba(220, 180, 200, 0.25) !important;
+    color: #1a0a1a !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.metric-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 30px rgba(200, 160, 180, 0.18) !important;
 }
 .metric-card h4 {
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     margin-bottom: 0.5rem !important;
+    font-weight: 600 !important;
 }
 
+/* INFO / WARNING / ERROR BOXES */
 .info-box {
-    background: rgba(20, 10, 40, 0.9) !important;
-    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 14px !important;
     padding: 1.5rem !important;
-    border-left: 5px solid #6b4c9a !important;
-    color: #e0e0e0 !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+    border-left: 5px solid #d4a5b5 !important;
+    color: #1a0a1a !important;
+    box-shadow: 0 4px 15px rgba(200, 160, 180, 0.1) !important;
 }
 .info-box h4 {
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     margin-top: 0 !important;
 }
 
 .warning-box {
-    background: rgba(40, 30, 10, 0.9) !important;
-    border-radius: 12px !important;
+    background: rgba(255, 250, 240, 0.95) !important;
+    border-radius: 14px !important;
     padding: 1rem !important;
-    border-left: 5px solid #f39c12 !important;
-    color: #f0e0c0 !important;
+    border-left: 5px solid #f0c040 !important;
+    color: #3a2a0a !important;
 }
 
 .error-box {
-    background: rgba(40, 10, 10, 0.9) !important;
-    border-radius: 12px !important;
+    background: rgba(255, 240, 240, 0.95) !important;
+    border-radius: 14px !important;
     padding: 1rem !important;
-    border-left: 5px solid #e74c3c !important;
-    color: #f0d0d0 !important;
+    border-left: 5px solid #e07070 !important;
+    color: #3a0a0a !important;
 }
 
 /* PREDICTION CARDS */
 .prediction-mild {
-    background: linear-gradient(135deg, rgba(39, 174, 96, 0.8), rgba(46, 204, 113, 0.6)) !important;
-    border-left: 5px solid #27ae60 !important;
-    border-radius: 15px !important;
+    background: linear-gradient(135deg, rgba(120, 200, 140, 0.9), rgba(100, 190, 130, 0.7)) !important;
+    border-left: 5px solid #5cb85c !important;
+    border-radius: 16px !important;
     padding: 1.5rem !important;
     color: white !important;
-    box-shadow: 0 4px 20px rgba(39, 174, 96, 0.3) !important;
+    box-shadow: 0 6px 25px rgba(100, 190, 130, 0.25) !important;
 }
 
 .prediction-moderate {
-    background: linear-gradient(135deg, rgba(243, 156, 18, 0.8), rgba(230, 126, 34, 0.6)) !important;
-    border-left: 5px solid #f39c12 !important;
-    border-radius: 15px !important;
+    background: linear-gradient(135deg, rgba(240, 180, 80, 0.9), rgba(230, 160, 60, 0.7)) !important;
+    border-left: 5px solid #f0ad4e !important;
+    border-radius: 16px !important;
     padding: 1.5rem !important;
     color: white !important;
-    box-shadow: 0 4px 20px rgba(243, 156, 18, 0.3) !important;
+    box-shadow: 0 6px 25px rgba(240, 180, 80, 0.25) !important;
 }
 
 .prediction-severe {
-    background: linear-gradient(135deg, rgba(231, 76, 60, 0.8), rgba(192, 57, 43, 0.6)) !important;
-    border-left: 5px solid #e74c3c !important;
-    border-radius: 15px !important;
+    background: linear-gradient(135deg, rgba(220, 100, 100, 0.9), rgba(200, 80, 80, 0.7)) !important;
+    border-left: 5px solid #d9534f !important;
+    border-radius: 16px !important;
     padding: 1.5rem !important;
     color: white !important;
-    box-shadow: 0 4px 20px rgba(231, 76, 60, 0.3) !important;
-    animation: pulse 2s infinite !important;
+    box-shadow: 0 6px 25px rgba(220, 100, 100, 0.3) !important;
+    animation: pulse 2.5s infinite !important;
 }
 
 @keyframes pulse {
-    0% {transform: scale(1); box-shadow: 0 4px 20px rgba(231, 76, 60, 0.3);}
-    50% {transform: scale(1.01); box-shadow: 0 6px 25px rgba(231, 76, 60, 0.5);}
-    100% {transform: scale(1); box-shadow: 0 4px 20px rgba(231, 76, 60, 0.3);}
+    0% {transform: scale(1); box-shadow: 0 6px 25px rgba(220, 100, 100, 0.25);}
+    50% {transform: scale(1.008); box-shadow: 0 8px 35px rgba(220, 100, 100, 0.4);}
+    100% {transform: scale(1); box-shadow: 0 6px 25px rgba(220, 100, 100, 0.25);}
 }
 
 .override-banner {
-    background: rgba(50, 40, 10, 0.9) !important;
-    border: 2px solid #ff9800 !important;
-    border-radius: 10px !important;
+    background: rgba(255, 248, 230, 0.95) !important;
+    border: 2px solid #f0c040 !important;
+    border-radius: 12px !important;
     padding: 1rem !important;
-    color: #ffe0b0 !important;
+    color: #3a2a0a !important;
     margin: 0.5rem 0 !important;
 }
 
 /* RECOMMENDATION CARDS */
 .recommendation-card {
-    background: rgba(20, 10, 40, 0.9) !important;
-    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 14px !important;
     padding: 1.2rem !important;
-    border-left: 4px solid #9b59b6 !important;
-    color: #e0e0e0 !important;
+    border-left: 4px solid #d4a5b5 !important;
+    color: #1a0a1a !important;
     margin-bottom: 0.8rem !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+    box-shadow: 0 3px 12px rgba(200, 160, 180, 0.1) !important;
+    transition: transform 0.2s ease !important;
 }
-
+.recommendation-card:hover {
+    transform: translateX(4px) !important;
+    box-shadow: 0 5px 20px rgba(200, 160, 180, 0.15) !important;
+}
 .recommendation-card h5 {
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     margin-top: 0 !important;
     margin-bottom: 0.5rem !important;
     font-size: 1rem !important;
+    font-weight: 600 !important;
 }
-
 .recommendation-card .priority-high {
-    color: #e74c3c !important;
+    color: #c05050 !important;
     font-weight: bold !important;
 }
-
 .recommendation-card .priority-medium {
-    color: #f39c12 !important;
+    color: #d09030 !important;
     font-weight: bold !important;
 }
-
 .recommendation-card .priority-low {
-    color: #27ae60 !important;
+    color: #50a060 !important;
     font-weight: bold !important;
 }
 
-.agency-frsc { border-left-color: #e74c3c !important; }
-.agency-sema { border-left-color: #3498db !important; }
-.agency-ministry { border-left-color: #2ecc71 !important; }
-.agency-lga { border-left-color: #f39c12 !important; }
-.agency-health { border-left-color: #9b59b6 !important; }
+.agency-frsc { border-left-color: #e07070 !important; }
+.agency-sema { border-left-color: #60a0d0 !important; }
+.agency-ministry { border-left-color: #60c080 !important; }
+.agency-lga { border-left-color: #e0b040 !important; }
+.agency-health { border-left-color: #a070c0 !important; }
 
+/* BUTTONS */
 .stButton > button {
-    background: linear-gradient(to right, #6b2d5c, #4a1a4a) !important;
+    background: linear-gradient(135deg, #e8a0b0, #d4a0c0) !important;
     color: white !important;
     border: none !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     font-family: 'Cambria', serif !important;
     font-weight: bold !important;
     padding: 0.75rem 2rem !important;
     transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(200, 140, 170, 0.25) !important;
 }
 .stButton > button:hover {
-    background: linear-gradient(to right, #8b3d7c, #6b2d6b) !important;
-    box-shadow: 0 0 20px rgba(180, 100, 180, 0.5) !important;
+    background: linear-gradient(135deg, #f0b0c0, #e0b0d0) !important;
+    box-shadow: 0 6px 25px rgba(200, 140, 170, 0.4) !important;
     transform: translateY(-2px) !important;
 }
 
+/* INPUT FIELDS */
 [data-testid="stNumberInput"] input,
 [data-testid="stSelectbox"] > div > div {
-    background: rgba(30, 15, 45, 0.8) !important;
-    color: #e0e0e0 !important;
-    border: 1px solid rgba(180, 140, 180, 0.3) !important;
-    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #1a0a1a !important;
+    border: 1px solid rgba(220, 180, 200, 0.4) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(200, 160, 180, 0.08) !important;
+}
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stSelectbox"] > div > div:focus {
+    border-color: #d4a5b5 !important;
+    box-shadow: 0 0 0 3px rgba(212, 165, 181, 0.15) !important;
 }
 [data-testid="stNumberInput"] label,
 [data-testid="stSelectbox"] label {
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stDataFrame"] {
-    background: rgba(20, 10, 30, 0.9) !important;
+/* DROPDOWN MENU POPUP - light pink with black text */
+/* Target the popup container */
+[data-testid="stSelectbox"] [data-baseweb="popover"],
+[data-testid="stMultiselect"] [data-baseweb="popover"],
+[data-baseweb="popover"] {
+    background: #fff0f5 !important;
+    border: 1px solid #d4a5b5 !important;
     border-radius: 10px !important;
-}
-[data-testid="stDataFrame"] th {
-    background: rgba(60, 30, 80, 0.9) !important;
-    color: #d4a5a5 !important;
-}
-[data-testid="stDataFrame"] td {
-    color: #e0e0e0 !important;
+    box-shadow: 0 4px 15px rgba(200, 160, 180, 0.2) !important;
 }
 
+/* Target the menu/list inside popup */
+[data-testid="stSelectbox"] [data-baseweb="menu"],
+[data-testid="stMultiselect"] [data-baseweb="menu"],
+[data-baseweb="menu"] {
+    background: #fff0f5 !important;
+    border-radius: 10px !important;
+}
+
+/* Target list items - multiple selectors for compatibility */
+[data-testid="stSelectbox"] li,
+[data-testid="stMultiselect"] li,
+[data-baseweb="menu"] li,
+[data-testid="stSelectbox"] [role="option"],
+[data-testid="stMultiselect"] [role="option"] {
+    background: #fff0f5 !important;
+    color: #0a0a0a !important;
+}
+
+/* Hover state */
+[data-testid="stSelectbox"] li:hover,
+[data-testid="stMultiselect"] li:hover,
+[data-baseweb="menu"] li:hover,
+[data-testid="stSelectbox"] [role="option"]:hover,
+[data-testid="stMultiselect"] [role="option"]:hover {
+    background: #f8d0e0 !important;
+    color: #0a0a0a !important;
+}
+
+/* Selected state */
+[data-testid="stSelectbox"] [aria-selected="true"],
+[data-testid="stMultiselect"] [aria-selected="true"] {
+    background: #f0c0d0 !important;
+    color: #0a0a0a !important;
+}
+
+/* The dropdown input box itself (closed state) */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiselect"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="input"] > div,
+[data-testid="stMultiselect"] [data-baseweb="input"] > div {
+    background: #fff8fa !important;
+    border: 1px solid #d4a5b5 !important;
+    color: #0a0a0a !important;
+}
+
+/* SVG arrow icon in dropdown */
+[data-testid="stSelectbox"] svg,
+[data-testid="stMultiselect"] svg {
+    fill: #c06070 !important;
+}
+
+/* Placeholder text */
+[data-testid="stSelectbox"] input::placeholder,
+[data-testid="stMultiselect"] input::placeholder {
+    color: #5a4a5a !important;
+}
+
+/* All text inside dropdown */
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stMultiselect"] [data-baseweb="select"] * {
+    color: #0a0a0a !important;
+}
+
+/* DATA TABLES */
+[data-testid="stDataFrame"] {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(200, 160, 180, 0.1) !important;
+    border: 1px solid rgba(220, 180, 200, 0.2) !important;
+}
+[data-testid="stDataFrame"] th {
+    background: linear-gradient(135deg, #f0d8e0, #e8d0e0) !important;
+    color: #2a0a1a !important;
+    font-weight: 600 !important;
+}
+[data-testid="stDataFrame"] td {
+    color: #1a0a1a !important;
+}
+[data-testid="stDataFrame"] tr:nth-child(even) {
+    background: rgba(255, 245, 250, 0.5) !important;
+}
+
+/* METRICS */
 [data-testid="stMetricValue"] {
-    color: #d4a5a5 !important;
+    color: #c06070 !important;
     font-weight: bold !important;
 }
 [data-testid="stMetricLabel"] {
-    color: #a090a0 !important;
+    color: #1a0a1a !important;
 }
 
+/* EXPANDERS */
 .streamlit-expanderHeader {
-    background: rgba(30, 15, 45, 0.8) !important;
-    color: #d4a5a5 !important;
-    border-radius: 8px !important;
-    border: 1px solid rgba(180, 140, 180, 0.2) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #c06070 !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(220, 180, 200, 0.3) !important;
+    font-weight: 500 !important;
 }
 .streamlit-expanderContent {
-    background: rgba(20, 10, 30, 0.7) !important;
-    color: #e0e0e0 !important;
-    border-radius: 0 0 8px 8px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: #1a0a1a !important;
+    border-radius: 0 0 10px 10px !important;
 }
 
+/* TABS */
 .stTabs [data-baseweb="tab-list"] {
-    background: rgba(20, 10, 30, 0.5) !important;
-    border-radius: 10px 10px 0 0 !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: 1px solid rgba(220, 180, 200, 0.2) !important;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #c0b0c0 !important;
+    color: #1a0a1a !important;
+    font-weight: 500 !important;
 }
 .stTabs [aria-selected="true"] {
-    color: #d4a5a5 !important;
-    border-bottom: 2px solid #d4a5a5 !important;
+    color: #c06070 !important;
+    border-bottom: 2px solid #c06070 !important;
+    font-weight: 600 !important;
 }
 
+/* DOWNLOAD BUTTONS */
 .stDownloadButton > button {
-    background: rgba(60, 30, 80, 0.8) !important;
-    color: #d4a5a5 !important;
-    border: 1px solid rgba(180, 140, 180, 0.3) !important;
-    border-radius: 8px !important;
+    background: rgba(255, 230, 240, 0.8) !important;
+    color: #3a0a1a !important;
+    border: 1px solid rgba(220, 180, 200, 0.4) !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
 }
 .stDownloadButton > button:hover {
-    background: rgba(80, 40, 100, 0.9) !important;
-    box-shadow: 0 0 15px rgba(180, 100, 180, 0.3) !important;
+    background: rgba(255, 220, 235, 0.95) !important;
+    box-shadow: 0 4px 15px rgba(200, 160, 180, 0.2) !important;
+    color: #1a0a1a !important;
 }
 
+/* SLIDER & OTHER WIDGETS */
+[data-testid="stSlider"] > div {
+    background: transparent !important;
+}
+[data-testid="stSlider"] [role="slider"] {
+    background: #d4a5b5 !important;
+    border-color: #c06070 !important;
+}
+
+/* HIDE DEFAULT ELEMENTS */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 245, 250, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(200, 160, 180, 0.4);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(200, 160, 180, 0.6);
+}
+
+/* PORTAL DROPDOWNS - Streamlit renders these outside the component tree */
+/* We target them by the data-baseweb attributes that appear on the body portal */
+[data-portal="true"] [data-baseweb="popover"],
+[data-portal="true"] [data-baseweb="menu"],
+body [data-baseweb="popover"],
+body [data-baseweb="menu"] {
+    background: #fff0f5 !important;
+    border: 1px solid #d4a5b5 !important;
+    border-radius: 10px !important;
+}
+
+/* Target ALL elements inside the dropdown menu */
+[data-portal="true"] [data-baseweb="menu"] *,
+body [data-baseweb="menu"] *,
+[data-portal="true"] [data-baseweb="popover"] *,
+body [data-baseweb="popover"] * {
+    background: #fff0f5 !important;
+    color: #0a0a0a !important;
+}
+
+/* But keep hover states working */
+[data-portal="true"] [data-baseweb="menu"] li:hover,
+body [data-baseweb="menu"] li:hover,
+[data-portal="true"] [role="option"]:hover,
+body [role="option"]:hover,
+[data-portal="true"] [data-baseweb="menu"] [data-baseweb="menu-item"]:hover,
+body [data-baseweb="menu"] [data-baseweb="menu-item"]:hover {
+    background: #f8d0e0 !important;
+    color: #0a0a0a !important;
+}
+
+/* Selected state */
+[data-portal="true"] [aria-selected="true"],
+body [aria-selected="true"] {
+    background: #f0c0d0 !important;
+    color: #0a0a0a !important;
+}
+
+/* Override any dark backgrounds that might be set inline */
+[data-baseweb="menu"] [style*="background: rgb(19"],
+[data-baseweb="menu"] [style*="background-color: rgb(19"],
+[data-baseweb="menu"] [style*="background: #1"],
+[data-baseweb="menu"] [style*="background-color: #1"] {
+    background: #fff0f5 !important;
+    color: #0a0a0a !important;
+}
+
+/* TOOLTIPS - the small box that appears on hover */
+/* Target ALL possible tooltip selectors aggressively */
+[data-testid="stTooltip"],
+[data-baseweb="tooltip"],
+[role="tooltip"],
+[data-testid="stTooltip"] > div,
+[data-baseweb="tooltip"] > div,
+[role="tooltip"] > div,
+[data-testid="stTooltip"] > div > div,
+[data-baseweb="tooltip"] > div > div,
+[role="tooltip"] > div > div,
+[data-testid="stTooltip"] [class*="stTooltip"],
+[data-baseweb="tooltip"] [class*="tooltip"] {
+    background: #fff0f5 !important;
+    border: 1px solid #d4a5b5 !important;
+    border-radius: 8px !important;
+    color: #0a0a0a !important;
+    box-shadow: 0 2px 10px rgba(200, 160, 180, 0.2) !important;
+}
+
+/* Force ALL text inside tooltips to be dark */
+[data-testid="stTooltip"] *,
+[data-baseweb="tooltip"] *,
+[role="tooltip"] * {
+    color: #0a0a0a !important;
+    background: #fff0f5 !important;
+}
+
+/* But keep the tooltip arrow/pointer styled too */
+[data-testid="stTooltip"] [class*="arrow"],
+[data-baseweb="tooltip"] [class*="arrow"] {
+    background: #fff0f5 !important;
+    border-color: #d4a5b5 !important;
+}
+
+/* CATCH-ALL: Force all readable text to be very dark */
+p, span, div, li, td, th, label, h1, h2, h3, h4, h5, h6, small, strong, em,
+.stMarkdown p, .stMarkdown span, .stMarkdown div,
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] span,
+[data-testid="stMarkdownContainer"] div,
+[data-testid="stText"] p,
+[data-testid="stText"] span,
+[data-testid="stDataFrame"] td,
+[data-testid="stDataFrame"] th,
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stNumberInput"] label,
+[data-testid="stSelectbox"] label,
+[data-testid="stMultiselect"] label,
+section[data-testid="stSidebar"] .stMarkdown p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] h4,
+.streamlit-expanderHeader,
+.streamlit-expanderContent,
+.stTabs [data-baseweb="tab"] {
+    color: #0a0a0a !important;
+}
+
+/* But keep white text inside prediction cards */
+.prediction-mild, .prediction-moderate, .prediction-severe,
+.prediction-mild *, .prediction-moderate *, .prediction-severe * {
+    color: white !important;
+}
+
+/* And keep metric labels slightly lighter */
+[data-testid="stMetricLabel"] {
+    color: #3a2a3a !important;
+}
+
+/* But keep prediction cards white */
+.prediction-mild *, .prediction-moderate *, .prediction-severe * {
+    color: white !important;
+}
 </style>
+""", unsafe_allow_html=True)
+
+# JavaScript to force dropdown styling
+st.markdown("""
+<script>
+function styleDropdowns() {
+    var menus = document.querySelectorAll('[data-baseweb="menu"], [data-baseweb="popover"], [role="listbox"]');
+    menus.forEach(function(menu) {
+        menu.style.background = '#fff0f5';
+        menu.style.border = '1px solid #d4a5b5';
+        menu.style.borderRadius = '10px';
+        menu.style.boxShadow = '0 4px 15px rgba(200, 160, 180, 0.2)';
+        var items = menu.querySelectorAll('li, [role="option"]');
+        items.forEach(function(item) {
+            item.style.background = '#fff0f5';
+            item.style.color = '#0a0a0a';
+        });
+    });
+
+    // Style tooltips - very aggressive
+    var tooltips = document.querySelectorAll('[data-testid="stTooltip"], [data-baseweb="tooltip"], [role="tooltip"]');
+    tooltips.forEach(function(tip) {
+        tip.style.setProperty('background', '#fff0f5', 'important');
+        tip.style.setProperty('border', '1px solid #d4a5b5', 'important');
+        tip.style.setProperty('border-radius', '8px', 'important');
+        tip.style.setProperty('color', '#0a0a0a', 'important');
+        tip.style.setProperty('box-shadow', '0 2px 10px rgba(200, 160, 180, 0.2)', 'important');
+        var tipChildren = tip.querySelectorAll('*');
+        tipChildren.forEach(function(child) {
+            child.style.setProperty('background', '#fff0f5', 'important');
+            child.style.setProperty('color', '#0a0a0a', 'important');
+        });
+    });
+}
+styleDropdowns();
+setInterval(styleDropdowns, 500);
+var observer = new MutationObserver(function(mutations) {
+    styleDropdowns();
+});
+observer.observe(document.body, { childList: true, subtree: true });
+</script>
 """, unsafe_allow_html=True)
 
 # ================================================================================
@@ -964,13 +1271,13 @@ def create_lga_choropleth_plotly(dataframe, metric='total_accidents', title='Acc
     )
 
     fig.update_layout(
-        paper_bgcolor='#1e1e2e', plot_bgcolor='#1e1e2e',
-        font=dict(family='Cambria, Georgia, serif', color='#e0e0e0'),
-        title_font=dict(size=18, color='#d4a5a5'),
+        paper_bgcolor='#faf8fa', plot_bgcolor='#faf8fa',
+        font=dict(family='Cambria, Georgia, serif', color='#0a0a0a'),
+        title_font=dict(size=18, color='#c06070'),
         margin={"r": 0, "t": 50, "l": 0, "b": 0},
         coloraxis_colorbar=dict(
-            title=dict(text=metric.replace('_', ' ').title(), font=dict(color='#e0e0e0')),
-            tickfont=dict(color='#e0e0e0'), bgcolor='rgba(26, 26, 46, 0.9)',
+            title=dict(text=metric.replace('_', ' ').title(), font=dict(color='#0a0a0a')),
+            tickfont=dict(color='#0a0a0a'), bgcolor='rgba(255, 255, 255, 0.95)',
             bordercolor='rgba(180, 140, 180, 0.3)', borderwidth=1
         )
     )
@@ -1034,12 +1341,12 @@ def create_sector_choropleth_plotly(dataframe, title='Accident Intensity by Sect
     )
 
     fig.update_layout(
-        paper_bgcolor='#1e1e2e', plot_bgcolor='#1e1e2e',
-        font=dict(family='Cambria, Georgia, serif', color='#e0e0e0'),
-        title_font=dict(size=18, color='#d4a5a5'), margin={"r": 0, "t": 50, "l": 0, "b": 0},
+        paper_bgcolor='#faf8fa', plot_bgcolor='#faf8fa',
+        font=dict(family='Cambria, Georgia, serif', color='#0a0a0a'),
+        title_font=dict(size=18, color='#c06070'), margin={"r": 0, "t": 50, "l": 0, "b": 0},
         coloraxis_colorbar=dict(
-            title=dict(text='Total Accidents', font=dict(color='#e0e0e0')),
-            tickfont=dict(color='#e0e0e0'), bgcolor='rgba(26, 26, 46, 0.9)',
+            title=dict(text='Total Accidents', font=dict(color='#1a0a1a')),
+            tickfont=dict(color='#0a0a0a'), bgcolor='rgba(255, 255, 255, 0.95)',
             bordercolor='rgba(180, 140, 180, 0.3)', borderwidth=1
         )
     )
@@ -1150,7 +1457,7 @@ elif page == "📊 Data Explorer":
     if selected_quarter: filtered = filtered[filtered['quarter_year'].isin(selected_quarter)]
 
     st.markdown(f"**Showing {len(filtered)} records**")
-    st.dataframe(filtered, width='stretch')
+    st.dataframe(filtered, use_container_width=True)
 
     if len(filtered) > 0:
         c1, c2, c3, c4 = st.columns(4)
@@ -1413,8 +1720,7 @@ elif page == "📋 Agency Actions":
                 "📥 Download Full Action Report (TXT)",
                 report_text,
                 f"kaduna_action_report_{lga.replace(' ', '_')}_{quarter}.txt",
-                "text/plain",
-                width='stretch'
+                "text/plain"
             )
 
         # Generate PDF-like formatted report
@@ -1439,8 +1745,7 @@ elif page == "📋 Agency Actions":
                     "📊 Download Actions Spreadsheet (CSV)",
                     csv,
                     f"kaduna_actions_{lga.replace(' ', '_')}_{quarter}.csv",
-                    "text/csv",
-                    width='stretch'
+                    "text/csv"
                 )
 
         # Historical context
@@ -1525,7 +1830,7 @@ elif page == "📈 Research Analytics":
         lga_summary = df[df['kaduna_lga'].isin(CORE_LGAS)].groupby('kaduna_lga').agg({'total_accidents': ['sum', 'mean', 'count'], 'num_killed': 'sum', 'num_injured': 'sum'}).round(1)
         lga_summary.columns = ['Total Accidents', 'Avg/Quarter', 'Quarters', 'Total Killed', 'Total Injured']
         lga_summary['Fatality Rate'] = (lga_summary['Total Killed'] / lga_summary['Total Accidents'] * 100).round(1)
-        st.dataframe(lga_summary, width='stretch')
+        st.dataframe(lga_summary, use_container_width=True)
 
     with tab3:
         st.markdown("### Quarterly Patterns")
@@ -1536,7 +1841,7 @@ elif page == "📈 Research Analytics":
             df_nonzero['quarter'] = df_nonzero['quarter_year'].str[:2]
             quarter_data = [df_nonzero[df_nonzero['quarter'] == q]['total_accidents'].values for q in QUARTERS]
             fig, ax = plt.subplots(figsize=(8, 5))
-            bp = ax.boxplot(quarter_data, tick_labels=QUARTERS, patch_artist=True)
+            bp = ax.boxplot(quarter_data, labels=QUARTERS, patch_artist=True)
             colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4']
             for patch, color in zip(bp['boxes'], colors): 
                 patch.set_facecolor(color)
@@ -1600,7 +1905,7 @@ elif page == "📈 Research Analytics":
         st.markdown("### Sector Summary")
         sector_summary = df.groupby('sector').agg({'total_accidents': 'sum', 'num_killed': 'sum', 'num_injured': 'sum', 'kaduna_lga': 'nunique'}).rename(columns={'kaduna_lga': 'LGAs'})
         sector_summary['Fatality Rate'] = (sector_summary['num_killed'] / sector_summary['total_accidents'] * 100).round(1)
-        st.dataframe(sector_summary, width='stretch')
+        st.dataframe(sector_summary, use_container_width=True)
 
     with tab6:
         st.markdown("### 🏘️ LGA-Level Accident Intensity Map")
@@ -1633,12 +1938,12 @@ elif page == "📈 Research Analytics":
 
             lga_fig = create_lga_choropleth_plotly(map_df, metric=lga_metric, title=f"{lga_metric.replace('_', ' ').title()} by LGA")
             if lga_fig:
-                st.plotly_chart(lga_fig, width='stretch')
+                st.plotly_chart(lga_fig, use_container_width=True)
 
             st.markdown("#### 📊 LGA Statistics Table")
             lga_table = map_df.groupby('kaduna_lga').agg({'total_accidents': 'sum', 'num_killed': 'sum', 'num_injured': 'sum', 'num_vehicles': 'sum'}).reset_index().sort_values('total_accidents', ascending=False)
             lga_table['fatality_rate'] = (lga_table['num_killed'] / lga_table['total_accidents'] * 100).round(1)
-            st.dataframe(lga_table, width='stretch')
+            st.dataframe(lga_table, use_container_width=True)
 
 # ================================================================================
 # MODEL INFO
@@ -1712,11 +2017,11 @@ elif page == "ℹ️ Model Info":
     if fi:
         fi_df = pd.DataFrame({'Feature': list(fi.keys()), 'Importance': list(fi.values())})
         fi_df = fi_df.sort_values('Importance', ascending=False)
-        st.dataframe(fi_df, width='stretch')
+        st.dataframe(fi_df, use_container_width=True)
 
     st.markdown("### 🛡️ Input Validation Limits")
     limits_df = pd.DataFrame([{'Input': v['label'], 'Min': v['min'], 'Max (Hard)': v['max'], 'Typical Max': v['max_realistic'], 'Source': 'Training Data'} for v in INPUT_LIMITS.values()])
-    st.dataframe(limits_df, width='stretch')
+    st.dataframe(limits_df, use_container_width=True)
 
     st.markdown("""
     ### ⚠️ Limitations & Assumptions
