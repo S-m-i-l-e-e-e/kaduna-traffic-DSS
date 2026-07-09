@@ -1871,7 +1871,7 @@ elif page == "📈 Research Analytics":
             df_nonzero['quarter'] = df_nonzero['quarter_year'].str[:2]
             quarter_data = [df_nonzero[df_nonzero['quarter'] == q]['total_accidents'].values for q in QUARTERS]
             fig, ax = plt.subplots(figsize=(8, 5))
-            bp = ax.boxplot(quarter_data, labels=QUARTERS, patch_artist=True)
+            bp = ax.boxplot(quarter_data, patch_artist=True) ax.set_xticklabels(QUARTERS)
             colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4']
             for patch, color in zip(bp['boxes'], colors): 
                 patch.set_facecolor(color)
