@@ -612,6 +612,36 @@ var observer = new MutationObserver(function(mutations) {
 observer.observe(document.body, { childList: true, subtree: true });
 </script>
 """, unsafe_allow_html=True)
+st.markdown(
+    """
+    <style>
+    /* Change the background of the main selector box */
+    div[data-baseweb="select"] > div {
+        background-color: #E6E6FA !important; /* Lilac */
+    }
+    
+    /* Change the text color of the items inside the selector box */
+    div[data-baseweb="select"] span {
+        color: black !important;
+    }
+
+    /* Change the background and text color of selected tags (pill-like items) */
+    span[data-baseweb="tag"] {
+        background-color: #D8BFD8 !important; /* Thistle/Lilac variation */
+        color: black !important;
+    }
+    
+    /* Change the dropdown menu list items background and text */
+    div[role="listbox"] ul {
+        background-color: #E6E6FA !important;
+    }
+    div[role="listbox"] ul li {
+        color: black !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
 # ================================================================================
 # CONSTANTS AND CONFIGURATION
